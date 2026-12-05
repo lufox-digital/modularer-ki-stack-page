@@ -29,14 +29,12 @@ This project is a static GitHub Pages site for the Lufox modular AI stack visual
 - `talks/tugle-2026-11-03/` is frozen. Never edit its source, PDF, snapshot,
   or checksum manifests. The only user-authorized addition was the small link
   to the current template; it is already included in the frozen snapshot.
-- `talks/mtug-2026-11-09/source/` is derived from the master by
-  `scripts/prepare_talks.py` until the 9 November event is frozen. Do not edit
-  the derived slides independently. The event name and URL are `MTUG` and
-  `mtug-2026-11-09`, as specified by the user.
-- On or after 9 November, freeze the final reviewed MTUG edition explicitly
-  with `python3 scripts/freeze_talk.py mtug-2026-11-09`. The date alone does
-  not choose the final presentation state. After freezing, it follows the
-  same immutable-source and snapshot rules as TUGLE.
+- `talks/mtug-2026-11-09/` is frozen as well (`scripts/freeze_talk.py`, before
+  the template moved to the Lufox design). It keeps the Netresearch design of
+  the talk given on 9 November and follows the same immutable-source and
+  snapshot rules as TUGLE. `scripts/prepare_talks.py` no longer regenerates
+  it. The event name and URL are `MTUG` and `mtug-2026-11-09`, as specified
+  by the user.
 - Never update an archive manifest to make a changed archive pass checks.
   New improvements belong to `vorlage`; a changed historical edition would
   require an explicit new user instruction.

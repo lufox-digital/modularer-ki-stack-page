@@ -16,13 +16,13 @@ aspectRatio: 16/9
 canvasWidth: 1280
 colorSchema: light
 fonts:
-  sans: IBM Plex Sans
+  sans: Open Sans
   provider: none
   local:
-    - Manrope
-    - IBM Plex Sans
+    - Raleway
+    - Open Sans
 lang: de
-favicon: ./lufox_kopf_blau-favicon.svg
+favicon: ./netresearch-symbol.svg
 presenter: false
 download: ./MTUG-KI-in-TYPO3.pdf
 browserExporter: dev

@@ -125,9 +125,9 @@ and short viewports against the actual built pages.
 ## Presentations
 
 The event-neutral [template](https://lufox-digital.github.io/modularer-ki-stack-page/vortraege/vorlage/)
-is maintained in `talks/vorlage/source/`. The upcoming MTUG edition is derived
-from it by `scripts/prepare_talks.py`. The TUGLE edition from 3 November is a
-frozen archive: never edit or rebuild its source, PDF or snapshot.
+is maintained in `talks/vorlage/source/`. The TUGLE edition from 3 November and
+the MTUG edition from 9 November are frozen archives: never edit or rebuild
+their source, PDF or snapshot.
 
 The [MTUG edition](https://lufox-digital.github.io/modularer-ki-stack-page/vortraege/mtug-2026-11-09/)
 uses the corrected user-group abbreviation. Previously shared `tmuc-2026-11-09`

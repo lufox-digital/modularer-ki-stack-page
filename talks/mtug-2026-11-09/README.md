@@ -6,23 +6,15 @@ Die korrigierte Abkürzung lautet **MTUG**. Bereits geteilte Links mit der alten
 Schreibweise `tmuc-2026-11-09` bleiben einschließlich Folienpositionen und
 PDF-Downloads erreichbar.
 
-Bis zum Vortrag wird diese Fassung aus `talks/vorlage/source/` abgeleitet.
-Inhaltliche Änderungen werden dort vorgenommen; `scripts/prepare_talks.py`
-setzt hier den Veranstaltungstitel, das Datum und den eigenen PDF-Namen ein.
+## Eingefrorenes Archiv
 
-Am 9. November wird der abschließend geprüfte Vortragsstand ausdrücklich
-eingefroren. Es gibt keinen vorgezogenen Freeze und keinen automatisch
-gewählten Zeitpunkt um Mitternacht.
+Diese Fassung ist eingefroren. Sie wurde mit
+`python3 scripts/freeze_talk.py mtug-2026-11-09` archiviert, bevor die Vorlage
+auf das Lufox-Design umgestellt wurde, und behält deshalb das Netresearch-Design
+des Vortrags vom 9. November.
 
-Nach dem letzten vollständigen Build und Browsercheck:
-
-```sh
-python3 scripts/freeze_talk.py mtug-2026-11-09
-python3 scripts/publish_talks.py
-```
-
-Der Freeze erstellt `snapshot/`, `snapshot.sha256.json` und
-`source.sha256.json`. Diese drei Archivteile zusammen mit den geprüften Quellen
-versionieren. Ab dann wird die Veranstaltungsfassung bei neuen Veröffentlichungen
-unverändert aus dem Snapshot ausgeliefert. Weitere Verbesserungen betreffen nur
-die neutrale Vorlage.
+`snapshot/` enthält den geprüften Build, `snapshot.sha256.json` und
+`source.sha256.json` schützen ihn und seine Quellen. CI baut diese Fassung
+nicht mehr neu und liefert sie unverändert aus dem Snapshot aus;
+`scripts/prepare_talks.py` leitet sie nicht mehr aus der Vorlage ab.
+Verbesserungen ausschließlich unter `talks/vorlage/source/` vornehmen.
