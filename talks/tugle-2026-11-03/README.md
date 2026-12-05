@@ -8,13 +8,17 @@ Sebastian Mendel · Netresearch
 
 ## Eingefrorenes Archiv
 
-Dieser Vortrag ist seit dem 4. November 2026 eingefroren. Die einzige
-nachträgliche Ergänzung ist ein kleines Info-Symbol auf allen Webfolien,
-das zur [aktuellen neutralen Vorlage](https://netresearch.github.io/modularer-ki-stack-page/vortraege/vorlage/) führt.
-Das PDF und alle ursprünglichen Folieninhalte bleiben unverändert.
+Dieser Vortrag ist seit dem 4. November 2026 eingefroren. Nachträglich ergänzt
+wurden auf Wunsch des Inhabers nur zwei Hinweise auf die
+[aktuell gepflegte Vorlage](https://lufox-digital.github.io/modularer-ki-stack-page/vortraege/vorlage/):
+ein kleines Info-Symbol auf allen Webfolien (4. November 2026) und eine
+Kopfzeile „Stand des Vortrags vom 03.11.2026“ mit Link über den Folien
+(5. Dezember 2026). Das PDF und alle ursprünglichen Folieninhalte bleiben
+unverändert.
 
 `snapshot/` enthält den tatsächlich veröffentlichten Build aus dem erfolgreichen
-Deployment 41788113150, ergänzt ausschließlich um diesen Link in `index.html`.
+Deployment 41788113150, ergänzt ausschließlich um diese Hinweise in
+`index.html` und `404.html`.
 Vor der Archivierung wurden alle 145 Originaldateien bytegenau mit der live
 ausgelieferten Website verglichen. `snapshot.sha256.json` und
 `source.sha256.json` schützen den archivierten Build und seine Quellen.

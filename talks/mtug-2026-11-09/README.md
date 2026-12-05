@@ -17,4 +17,10 @@ des Vortrags vom 9. November.
 `source.sha256.json` schützen ihn und seine Quellen. CI baut diese Fassung
 nicht mehr neu und liefert sie unverändert aus dem Snapshot aus;
 `scripts/prepare_talks.py` leitet sie nicht mehr aus der Vorlage ab.
+Einzige nachträgliche Ergänzung (Entscheidung des Inhabers vom 5. Dezember 2026)
+ist eine Kopfzeile „Stand des Vortrags vom 09.11.2026“ über den Folien und auf
+der Nachweisseite. Sie verlinkt die
+[aktuell gepflegte Vorlage](https://lufox-digital.github.io/modularer-ki-stack-page/vortraege/vorlage/).
+Das PDF und die Quellen bleiben unverändert.
+
 Verbesserungen ausschließlich unter `talks/vorlage/source/` vornehmen.

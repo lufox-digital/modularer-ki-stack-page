@@ -6,5 +6,6 @@
   "deployed_run": 41788113150,
   "baseline_verified_files": 145,
   "allowed_addition": "index.html: current-version information link to ../vorlage/#/1",
-  "current_version": "https://netresearch.github.io/modularer-ki-stack-page/vortraege/vorlage/"
+  "archive_banner": "index.html, 404.html: banner 'Stand des Vortrags vom 03.11.2026' linking the current version; owner decision of 2026-12-05",
+  "current_version": "https://lufox-digital.github.io/modularer-ki-stack-page/vortraege/vorlage/"
 }

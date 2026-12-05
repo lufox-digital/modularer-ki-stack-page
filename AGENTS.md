@@ -27,8 +27,12 @@ This project is a static GitHub Pages site for the Lufox modular AI stack visual
 - `talks/vorlage/source/` is the editable, event-neutral master. It is published
   at `vortraege/vorlage/`. Make future content and design changes here.
 - `talks/tugle-2026-11-03/` is frozen. Never edit its source, PDF, snapshot,
-  or checksum manifests. The only user-authorized addition was the small link
-  to the current template; it is already included in the frozen snapshot.
+  or checksum manifests. The user authorized two additions, both already in the
+  frozen snapshot: the small link to the current template (4 November 2026) and
+  the archive banner at the top of every HTML page that names the talk date and
+  links the maintained version (5 December 2026). The MTUG snapshot carries the
+  same banner. Its `snapshot.sha256.json` was regenerated with
+  `freeze_talk.manifest()` for that change only.
 - `talks/mtug-2026-11-09/` is frozen as well (`scripts/freeze_talk.py`, before
   the template moved to the Lufox design). It keeps the Netresearch design of
   the talk given on 9 November and follows the same immutable-source and
