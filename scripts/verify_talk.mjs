@@ -1,6 +1,6 @@
 /** Check the built talk at its real Pages subpath, with no external assets. */
 import assert from 'node:assert/strict';
-import { readFile, readdir, stat, lstat, mkdtemp, rm } from 'node:fs/promises';
+import { readFile, readdir, lstat, mkdtemp, rm } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -57,8 +57,12 @@ function serve(directory, base) {
       assert(path.startsWith(base));
       let file = resolve(directory, path.slice(base.length) || 'index.html');
       assert(file.startsWith(directory + sep));
-      if ((await stat(file)).isDirectory()) file = resolve(file, 'index.html');
-      const data = await readFile(file);
+      let data;
+      try { data = await readFile(file); } catch (error) {
+        if (error.code !== 'EISDIR') throw error;
+        file = resolve(file, 'index.html');
+        data = await readFile(file);
+      }
       res.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream' });
       res.end(data);
     } catch { res.writeHead(404); res.end('Not found'); }
@@ -69,22 +73,22 @@ function serve(directory, base) {
 // area below it uncovered.
 function inspectArchiveBanner() {
   const banner = document.querySelector('body > .talk-archive-banner');
-  if (!banner || !banner.checkVisibility()) return { missing: true };
+  if (!banner?.checkVisibility()) return { missing: true };
   const link = banner.querySelector('a[href]');
   const channel = (value) => { value /= 255; return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4; };
   const luminance = (color) => { const [r, g, b] = color.match(/\d+(\.\d+)?/g).map(Number); return .2126 * channel(r) + .7152 * channel(g) + .0722 * channel(b); };
   const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
   const rect = banner.getBoundingClientRect(), style = getComputedStyle(banner);
   const slide = document.querySelector('#slide-content');
-  const slideRect = slide && slide.getBoundingClientRect();
+  const slideRect = slide?.getBoundingClientRect();
   return {
     text: banner.textContent.replace(/\s+/g, ' ').trim(),
-    href: link && link.href,
+    href: link?.href,
     top: rect.top, bottom: rect.bottom, width: rect.width, viewport: innerWidth, viewportHeight: innerHeight,
     textContrast: contrast(style.color, style.backgroundColor),
     linkContrast: link ? contrast(getComputedStyle(link).color, style.backgroundColor) : 0,
     linkUnderlined: link ? getComputedStyle(link).textDecorationLine.includes('underline') : false,
-    fontSize: parseFloat(style.fontSize),
+    fontSize: Number.parseFloat(style.fontSize),
     slideTop: slideRect ? slideRect.top : null, slideBottom: slideRect ? slideRect.bottom : null,
     hit: link ? (() => { const r = link.getBoundingClientRect(); const node = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return node === link || link.contains(node); })() : false,
   };
