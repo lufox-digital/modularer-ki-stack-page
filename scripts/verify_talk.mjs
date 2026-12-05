@@ -8,9 +8,21 @@ import { tmpdir } from 'node:os';
 import puppeteer from 'puppeteer';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const decks = { vorlage: 'KI-in-TYPO3.pdf', 'mtug-2026-11-09': 'MTUG-KI-in-TYPO3.pdf' };
+const decks = { vorlage: 'KI-in-TYPO3.pdf', 'mtug-2026-11-09': 'MTUG-KI-in-TYPO3.pdf', 'tugle-2026-11-03': 'TUGLE-KI-in-TYPO3.pdf' };
 const slug = process.argv[2] || 'vorlage';
-assert(Object.hasOwn(decks, slug) && process.argv.length <= 3, 'Usage: verify_talk.mjs [vorlage|mtug-2026-11-09]');
+assert(Object.hasOwn(decks, slug) && process.argv.length <= 3, 'Usage: verify_talk.mjs [vorlage|mtug-2026-11-09|tugle-2026-11-03]');
+// A frozen talk keeps the design it was given in; only editable decks follow
+// the current Lufox design. Frozen talks also carry the owner-authorized
+// banner that dates the talk and links the maintained version.
+const designs = {
+  lufox: { heading: 'Manrope', text: 'IBM Plex Sans', frameShadow: false, actionRadius: '4px' },
+  netresearch: { heading: 'Raleway', text: 'Open Sans', frameShadow: true, actionRadius: '6px' },
+};
+const frozenTalks = {
+  'tugle-2026-11-03': { design: 'netresearch', date: '03.11.2026', interactions: false },
+  'mtug-2026-11-09': { design: 'netresearch', date: '09.11.2026', interactions: true },
+};
+const currentVersion = 'https://lufox-digital.github.io/modularer-ki-stack-page/vortraege/vorlage/';
 const talk = resolve(root, 'talks', slug);
 const freezeParts = ['snapshot', 'snapshot.sha256.json', 'source.sha256.json'];
 const frozenParts = await Promise.all(freezeParts.map(async (name) => {
@@ -19,6 +31,10 @@ const frozenParts = await Promise.all(freezeParts.map(async (name) => {
 }));
 const frozen = slug !== 'vorlage' && frozenParts.some(Boolean);
 assert(!frozen || frozenParts.every(Boolean), 'Partial event freeze: snapshot and both manifests are required');
+assert(!frozen || Object.hasOwn(frozenTalks, slug), `Frozen talk ${slug} has no recorded design`);
+assert(frozen || slug !== 'tugle-2026-11-03', 'The TUGLE archive must be frozen');
+const archive = frozen ? frozenTalks[slug] : null;
+const design = designs[archive ? archive.design : 'lufox'];
 const site = resolve(talk, frozen ? 'snapshot' : 'site');
 const prefix = `/modularer-ki-stack-page/vortraege/${slug}/`;
 const pdfName = decks[slug];
@@ -32,6 +48,121 @@ for (let i = 1; i + 1 < chunks.length; i += 2) {
     try { return JSON.parse(raw); } catch { return raw; }
   };
   slides.push({ title: value('title'), talkPage: value('talkPage'), talkTotal: value('talkTotal'), appendix: value('appendix'), section: value('section'), sectionTitle: value('sectionTitle'), divider: value('sectionDivider'), body: chunks[i + 1], screenshots: [...chunks[i + 1].matchAll(/<NrImage\b[^>]*\bfile="([^"]+)"/g)].map(match => match[1]), jumps: [...chunks[i + 1].matchAll(/<NrJump\b[^>]*:page="(\d+)"/g)].map(match => Number(match[1])), backTargets: [...chunks[i + 1].matchAll(/<NrJump\b(?=[^>]*\bback\b)[^>]*:page="(\d+)"/g)].map(match => Number(match[1])), menuTargets: [...chunks[i + 1].matchAll(/<NrJump :page="(\d+)" print-label>/g)].map((match) => Number(match[1])) });
+}
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.pdf': 'application/pdf' };
+function serve(directory, base) {
+  return createServer(async (req, res) => {
+    try {
+      const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+      assert(path.startsWith(base));
+      let file = resolve(directory, path.slice(base.length) || 'index.html');
+      assert(file.startsWith(directory + sep));
+      if ((await stat(file)).isDirectory()) file = resolve(file, 'index.html');
+      const data = await readFile(file);
+      res.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream' });
+      res.end(data);
+    } catch { res.writeHead(404); res.end('Not found'); }
+  });
+}
+// Run in the page: the banner must be the first visible line, readable
+// (WCAG 2.2 AA contrast), link the maintained version and leave the slide
+// area below it uncovered.
+function inspectArchiveBanner() {
+  const banner = document.querySelector('body > .talk-archive-banner');
+  if (!banner || !banner.checkVisibility()) return { missing: true };
+  const link = banner.querySelector('a[href]');
+  const channel = (value) => { value /= 255; return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4; };
+  const luminance = (color) => { const [r, g, b] = color.match(/\d+(\.\d+)?/g).map(Number); return .2126 * channel(r) + .7152 * channel(g) + .0722 * channel(b); };
+  const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  const rect = banner.getBoundingClientRect(), style = getComputedStyle(banner);
+  const slide = document.querySelector('#slide-content');
+  const slideRect = slide && slide.getBoundingClientRect();
+  return {
+    text: banner.textContent.replace(/\s+/g, ' ').trim(),
+    href: link && link.href,
+    top: rect.top, bottom: rect.bottom, width: rect.width, viewport: innerWidth, viewportHeight: innerHeight,
+    textContrast: contrast(style.color, style.backgroundColor),
+    linkContrast: link ? contrast(getComputedStyle(link).color, style.backgroundColor) : 0,
+    linkUnderlined: link ? getComputedStyle(link).textDecorationLine.includes('underline') : false,
+    fontSize: parseFloat(style.fontSize),
+    slideTop: slideRect ? slideRect.top : null, slideBottom: slideRect ? slideRect.bottom : null,
+    hit: link ? (() => { const r = link.getBoundingClientRect(); const node = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return node === link || link.contains(node); })() : false,
+  };
+}
+function assertArchiveBanner(result, context) {
+  assert(!result.missing, context + ': archive banner is missing');
+  assert(result.text.startsWith('Stand des Vortrags vom ' + archive.date + '.'), context + ': banner does not date the talk: ' + result.text);
+  assert.equal(result.href, currentVersion, context + ': banner must link the maintained version');
+  assert(result.top <= 1 && result.width >= result.viewport - 1, context + ': banner is not the full-width top line');
+  assert(result.textContrast >= 4.5 && result.linkContrast >= 4.5, context + ': banner contrast below WCAG AA: ' + JSON.stringify(result));
+  assert(result.linkUnderlined, context + ': banner link must be identifiable without colour');
+  assert(result.fontSize >= 14, context + ': banner text is too small');
+  assert(result.hit, context + ': banner link is covered');
+  if (result.slideTop !== null) {
+    assert(result.slideTop >= result.bottom - 1, context + ': banner covers the slide');
+    assert(result.slideBottom <= result.viewportHeight + 1, context + ': slide is pushed below the viewport');
+  }
+}
+async function verifyArchive() {
+  const archiveServer = serve(site, prefix);
+  await new Promise((done) => archiveServer.listen(0, '127.0.0.1', done));
+  const base = 'http://127.0.0.1:' + archiveServer.address().port + prefix;
+  let archiveBrowser;
+  try {
+    archiveBrowser = await puppeteer.launch({ executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+    const view = await archiveBrowser.newPage();
+    await view.setViewport({ width: 1600, height: 900 });
+    const problems = [], fonts = new Set();
+    await view.setRequestInterception(true);
+    view.on('request', (request) => {
+      if (/^https?:/.test(request.url()) && !request.url().startsWith(base.slice(0, base.indexOf(prefix)) + '/')) { problems.push('External asset: ' + request.url()); void request.abort(); }
+      else void request.continue();
+    });
+    view.on('pageerror', (error) => problems.push(error.message));
+    view.on('requestfailed', (request) => problems.push('Failed request: ' + request.url()));
+    view.on('response', (response) => {
+      if (response.status() >= 400) problems.push(response.status() + ': ' + response.url());
+      if (response.ok() && response.url().endsWith('.woff2')) fonts.add(response.url());
+    });
+    const count = slides.length;
+    for (let number = 1; number <= count; number++) {
+      await view.goto(base + '#/' + number, { waitUntil: 'networkidle0' });
+      await view.waitForFunction(() => [...document.querySelectorAll('.slidev-layout')].some((node) => node.checkVisibility()));
+      await view.evaluate(() => document.fonts.ready);
+      assertArchiveBanner(await view.evaluate(inspectArchiveBanner), 'Slide ' + number);
+    }
+    await view.goto(base + '#/1', { waitUntil: 'networkidle0' });
+    await view.waitForSelector('.nr-cover h1', { visible: true });
+    await view.evaluate(() => document.fonts.ready);
+    const cdp = await view.createCDPSession();
+    await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
+    const { root: documentNode } = await cdp.send('DOM.getDocument');
+    for (const [selector, family] of [['.nr-cover h1', design.heading], ['.nr-cover .nr-subtitle', design.text]]) {
+      const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: documentNode.nodeId, selector });
+      const { fonts: used } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
+      assert(used.some((font) => (font.familyName === family || font.familyName.startsWith(family + ' ')) && font.isCustomFont && font.glyphCount > 0), slug + ': frozen design font ' + family + ' not actually rendered: ' + JSON.stringify(used));
+    }
+    assert(fonts.size >= 2, 'Local font files were not loaded');
+    // Every other published HTML page of the archive carries the banner too.
+    const pages = (await readdir(site, { recursive: true })).filter((name) => name.endsWith('.html') && name !== 'index.html');
+    for (const name of pages) {
+      await view.goto(base + name, { waitUntil: 'networkidle0' });
+      assertArchiveBanner(await view.evaluate(inspectArchiveBanner), name);
+    }
+    const pdf = await fetch(base + pdfName);
+    assert.equal(pdf.status, 200, base + pdfName);
+    assert.deepEqual(Buffer.from(await pdf.arrayBuffer()), await readFile(resolve(talk, 'source/public', pdfName)), 'Archived PDF differs from its frozen source');
+    assert.deepEqual(problems, [], 'Browser or network errors in the archive');
+    console.log('Archive ' + slug + ' verified from frozen snapshot: ' + count + ' slides and ' + pages.length + ' further HTML pages with the dated banner, ' + archive.design + ' fonts, original PDF');
+  } finally {
+    await archiveBrowser?.close(); await new Promise((done) => archiveServer.close(done));
+  }
+}
+if (archive) {
+  await verifyArchive();
+  // TUGLE predates the template's current structure and interactions; they were
+  // verified when it was given. Later frozen talks also pass the full gate.
+  if (!archive.interactions) process.exit(0);
 }
 const titles = slides.map((slide) => slide.title);
 const talkTotal = slides.filter((slide) => !slide.appendix).length;
@@ -71,7 +202,6 @@ const pageOf = (title) => {
   assert(number > 0, `Missing slide: ${title}`);
   return number;
 };
-const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.pdf': 'application/pdf' };
 // Run in the page after fonts, images and layout have settled. A text-only
 // overflow check misses a quiet detail link covering an otherwise valid button.
 function inspectControlGeometry() {
@@ -100,18 +230,7 @@ function inspectControlGeometry() {
   const footerCollisions = controls.filter(node => node.getBoundingClientRect().bottom > footerTop + 2).map(label);
   return { detailCollisions, blockedControls, footerCollisions, controls: controls.length };
 }
-const server = createServer(async (req, res) => {
-  try {
-    const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    assert(path.startsWith(prefix));
-    let file = resolve(site, path.slice(prefix.length) || 'index.html');
-    assert(file.startsWith(site + sep));
-    if ((await stat(file)).isDirectory()) file = resolve(file, 'index.html');
-    const data = await readFile(file);
-    res.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream' });
-    res.end(data);
-  } catch { res.writeHead(404); res.end('Not found'); }
-});
+const server = serve(site, prefix);
 await new Promise((done) => server.listen(0, '127.0.0.1', done));
 const origin = `http://127.0.0.1:${server.address().port}`;
 const url = origin + prefix;
@@ -121,7 +240,11 @@ try {
   // Headless Chrome can report no pointer; this is explicitly the desktop/mouse gate.
   browser = await puppeteer.launch({ executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined, args: ['--no-sandbox', '--disable-dev-shm-usage', '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4'] });
   const page = await browser.newPage();
-  await page.setViewport({ width: 1600, height: 900 });
+  // The archive banner reserves its own line above the slides. The interactive
+  // gate gives a frozen talk the window in which its slides keep the exact
+  // geometry they were frozen with; verifyArchive() covers the 1600 × 900 case.
+  const bannerHeight = archive ? 36 : 0;
+  await page.setViewport({ width: 1600, height: 900 + bannerHeight });
   const failures = [], localLinks = new Set(), fontFiles = new Set();
   await page.setRequestInterception(true);
   page.on('request', (request) => {
@@ -166,7 +289,8 @@ try {
     assert(framing.proportional, `Slide ${number}: screenshot is distorted`);
     assert.equal(framing.clip, 'hidden', 'Focused screenshots must stay inside their frame');
     assert.equal(framing.border, '1px', 'Screenshot frames need one consistent fine border');
-    assert.equal(framing.shadow, 'none', 'Screenshot frames use the fine border only; the Lufox design has no drop shadows');
+    if (design.frameShadow) assert.notEqual(framing.shadow, 'none', 'Screenshot frames need a quiet shadow');
+    else assert.equal(framing.shadow, 'none', 'Screenshot frames use the fine border only; the Lufox design has no drop shadows');
 
     const initialUrl = page.url(), initialPages = (await browser.pages()).length;
     const dialog = 'dialog.nr-image-viewer[open]';
@@ -369,7 +493,7 @@ try {
       assert.equal(action.style.backgroundColor, 'rgb(255, 255, 255)', 'An arbitrary first action still has a filled background');
       assert.equal(action.style.borderTopWidth, '1px');
       assert.equal(action.style.borderTopStyle, 'solid');
-      assert.equal(action.style.borderRadius, '4px');
+      assert.equal(action.style.borderRadius, design.actionRadius);
       assert.equal(action.style.textDecorationLine, 'none');
     }
     if (number === mixedActionPage) {
@@ -485,11 +609,19 @@ try {
     && [...document.querySelectorAll('.slidev-layout h1')].some((node) => node.textContent === title && node.checkVisibility()), {}, { number: proofPage, title: titles[proofPage - 1] });
   await proofView.close();
   await show(1);
+  if (archive) {
+    const geometry = await page.evaluate(() => {
+      const banner = document.querySelector('body > .talk-archive-banner').getBoundingClientRect();
+      const slide = document.querySelector('#slide-content').getBoundingClientRect();
+      return { banner: banner.height, top: slide.top, width: slide.width, height: slide.height };
+    });
+    assert.deepEqual(geometry, { banner: bannerHeight, top: bannerHeight, width: 1600, height: 900 }, 'The banner changed the frozen slide geometry');
+  }
   // Check the fonts actually used for glyphs, not just declared CSS families.
   const cdp = await page.createCDPSession();
   await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
   const { root: documentNode } = await cdp.send('DOM.getDocument');
-  for (const [selector, family] of [['.nr-cover h1', 'Manrope'], ['.nr-cover .nr-subtitle', 'IBM Plex Sans']]) {
+  for (const [selector, family] of [['.nr-cover h1', design.heading], ['.nr-cover .nr-subtitle', design.text]]) {
     const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: documentNode.nodeId, selector });
     const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
     assert(fonts.some((font) => (font.familyName === family || font.familyName.startsWith(family + ' ')) && font.isCustomFont && font.glyphCount > 0), `${family} not actually rendered: ${JSON.stringify(fonts)}`);
