@@ -166,7 +166,7 @@ try {
     assert(framing.proportional, `Slide ${number}: screenshot is distorted`);
     assert.equal(framing.clip, 'hidden', 'Focused screenshots must stay inside their frame');
     assert.equal(framing.border, '1px', 'Screenshot frames need one consistent fine border');
-    assert.notEqual(framing.shadow, 'none', 'Screenshot frames need a quiet shadow');
+    assert.equal(framing.shadow, 'none', 'Screenshot frames use the fine border only; the Lufox design has no drop shadows');
 
     const initialUrl = page.url(), initialPages = (await browser.pages()).length;
     const dialog = 'dialog.nr-image-viewer[open]';
@@ -369,7 +369,7 @@ try {
       assert.equal(action.style.backgroundColor, 'rgb(255, 255, 255)', 'An arbitrary first action still has a filled background');
       assert.equal(action.style.borderTopWidth, '1px');
       assert.equal(action.style.borderTopStyle, 'solid');
-      assert.equal(action.style.borderRadius, '6px');
+      assert.equal(action.style.borderRadius, '4px');
       assert.equal(action.style.textDecorationLine, 'none');
     }
     if (number === mixedActionPage) {
@@ -489,7 +489,7 @@ try {
   const cdp = await page.createCDPSession();
   await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
   const { root: documentNode } = await cdp.send('DOM.getDocument');
-  for (const [selector, family] of [['.nr-cover h1', 'Raleway'], ['.nr-cover .nr-subtitle', 'Open Sans']]) {
+  for (const [selector, family] of [['.nr-cover h1', 'Manrope'], ['.nr-cover .nr-subtitle', 'IBM Plex Sans']]) {
     const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: documentNode.nodeId, selector });
     const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
     assert(fonts.some((font) => (font.familyName === family || font.familyName.startsWith(family + ' ')) && font.isCustomFont && font.glyphCount > 0), `${family} not actually rendered: ${JSON.stringify(fonts)}`);

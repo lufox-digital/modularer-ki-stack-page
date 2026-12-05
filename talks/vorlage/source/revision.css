@@ -3,7 +3,7 @@
 .nr-explanation-slide .nr-controls :is(.nr-action-links,.nr-jump-links) { margin-top: 16px; }
 .nr .nr-limit { font-size: 20px; line-height: 1.35; margin-top: 16px!important; }
 .nr-step-label { display:block; color:var(--nr-primary-text); font-size:17px; font-weight:600; margin-bottom:18px; }
-.nr .nr-emphasis { background:#eef6f7; border-color:var(--nr-primary); }
+.nr .nr-emphasis { background:#FFFFFF; border-color:var(--nr-primary); }
 .nr .nr-flow-arrow { color:var(--nr-primary-text); font-size:30px; text-align:center; align-self:center; }
 .nr .nr-question-focus { padding:80px 0 0; }
 .nr.nr-question-focus-slide h1 { max-width:1050px; font-size:55px!important; line-height:1.17!important; margin-bottom:90px!important; }
@@ -16,17 +16,17 @@
 .nr .nr-question-grid p { font-size:25px; line-height:1.3; }
 .nr-shared-basis { margin-top:34px; }
 .nr-app-row { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
-.nr-app-row span { text-align:center; padding:18px 10px; border:1px solid var(--nr-border); border-radius:6px; font-size:24px; font-weight:600; }
+.nr-app-row span { text-align:center; padding:18px 10px; border:1px solid var(--nr-border); border-radius:4px; font-size:24px; font-weight:600; }
 .nr .nr-flow-label { font-size:22px; text-align:center; padding:17px 0; }
-.nr-shared-core { background:var(--nr-primary-fill); color:white; padding:22px 28px; display:grid; grid-template-columns:150px 1fr; align-items:center; gap:24px; border-radius:8px; }
+.nr-shared-core { background:var(--nr-primary-fill); color:white; padding:22px 28px; display:grid; grid-template-columns:150px 1fr; align-items:center; gap:24px; border-radius:4px; }
 .nr .nr-shared-core h2 { color:white; margin:0!important; font-size:36px!important; }
 .nr-shared-services { display:flex; justify-content:space-between; gap:26px; }
 .nr-shared-services span { font-size:23px; max-width:245px; }
-.nr-provider-row { text-align:center; font-size:24px; padding:17px; margin-top:20px; background:var(--nr-bg-alt); border-radius:6px; }
+.nr-provider-row { text-align:center; font-size:24px; padding:17px; margin-top:20px; background:var(--nr-bg-alt); border-radius:4px; }
 .nr .nr-ownership { font-size:23px; margin-top:24px!important; }
 .nr-config-chain,.nr-context-flow,.nr-data-gate { display:grid; grid-template-columns:1fr 28px 1fr 28px 1fr; gap:8px; margin-top:38px; }
 .nr-config-chain { grid-template-columns:1fr 22px 1fr 22px 1fr 22px 1fr; }
-.nr :is(.nr-config-chain,.nr-context-flow,.nr-data-gate)>section { border:1px solid var(--nr-border); border-radius:8px; padding:23px 22px; min-height:226px; }
+.nr :is(.nr-config-chain,.nr-context-flow,.nr-data-gate)>section { border:1px solid var(--nr-border); border-radius:4px; padding:23px 22px; min-height:226px; }
 .nr :is(.nr-config-chain,.nr-context-flow,.nr-data-gate) h2 { font-size:27px!important; margin-bottom:18px!important; }
 .nr :is(.nr-config-chain,.nr-context-flow,.nr-data-gate) p { font-size:24px; line-height:1.32; }
 .nr .nr-config-chain h2 { font-size:25px!important; }
@@ -72,7 +72,7 @@
 .nr .nr-foundation-map .nr-takeaway { font-size:22px; margin-top:20px!important; }
 .nr .nr-foundation-table { width:100%; border-collapse:collapse; margin-top:15px; font-size:20px; line-height:1.25; table-layout:fixed; }
 .nr-foundation-table th,.nr-foundation-table td { padding:6px 14px; vertical-align:top; border-bottom:1px solid var(--nr-border); }
-.nr-foundation-table th { color:var(--nr-primary-text); text-align:left; background:#eef6f7; font-weight:600; }
+.nr-foundation-table th { color:var(--nr-primary-text); text-align:left; background:#FFFFFF; font-weight:600; }
 .nr-foundation-table th:first-child { width:26%; }
 .nr-foundation-table th:nth-child(2) { width:37%; }
 .nr-foundation-table a { text-decoration:underline!important; text-underline-offset:3px; }
@@ -93,6 +93,6 @@
 .nr .nr-policy-table { width:100%; border-collapse:collapse; margin-top:16px; font-size:21px; line-height:1.25; }
 .nr-policy-table th,.nr-policy-table td { padding:4px 14px; border-bottom:1px solid var(--nr-border); text-align:center; }
 .nr-policy-table th:first-child,.nr-policy-table td:first-child { text-align:left; width:34%; }
-.nr-policy-table th { background:#eef6f7; color:var(--nr-primary-text); }
+.nr-policy-table th { background:#FFFFFF; color:var(--nr-primary-text); }
 .nr.nr-policy-slide .nr-flow-note { margin-top:18px!important; font-size:22px; }
 .nr.nr-policy-slide .nr-limit { font-size:20px; margin-top:12px!important; }
