@@ -125,9 +125,9 @@ and short viewports against the actual built pages.
 ## Presentations
 
 The event-neutral [template](https://lufox-digital.github.io/modularer-ki-stack-page/vortraege/vorlage/)
-is maintained in `talks/vorlage/source/`. The upcoming MTUG edition is derived
-from it by `scripts/prepare_talks.py`. The TUGLE edition from 3 November is a
-frozen archive: never edit or rebuild its source, PDF or snapshot.
+is maintained in `talks/vorlage/source/`. The TUGLE edition from 3 November and
+the MTUG edition from 9 November are frozen archives: never edit or rebuild
+their source, PDF or snapshot.
 
 The [MTUG edition](https://lufox-digital.github.io/modularer-ki-stack-page/vortraege/mtug-2026-11-09/)
 uses the corrected user-group abbreviation. Previously shared `tmuc-2026-11-09`
@@ -174,9 +174,14 @@ python3 scripts/prepare_talks.py
 node scripts/build_talks.mjs
 node scripts/verify_talk.mjs vorlage
 node scripts/verify_talk.mjs mtug-2026-11-09
+node scripts/verify_talk.mjs tugle-2026-11-03
 python3 scripts/publish_talks.py
 ```
 
 The build exports active PDFs and checks the rendered slides, local resources,
 navigation and downloads before publication. Generated presentation HTML/assets
 are not committed. Archive checks run before publishing the frozen snapshot.
+`verify_talk.mjs` checks the editable template against the Lufox design and
+each frozen talk against the design it was given in, including the dated
+banner that links the maintained template. The MTUG archive also passes the
+full interactive gate; the older TUGLE archive gets the archive checks only.

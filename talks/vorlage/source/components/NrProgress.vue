@@ -224,11 +224,11 @@ watch(canInteract, (active) => {
   width: max-content;
   max-width: min(360px, calc(100vw - 24px));
   padding: 8px 12px;
-  border: 1px solid #15585E;
+  border: 1px solid #15171C;
   border-radius: 6px;
   background: #FFFFFF;
-  color: #15585E;
-  font: 600 15px/1.35 'Open Sans', Arial, sans-serif;
+  color: #15171C;
+  font: 600 15px/1.35 'IBM Plex Sans', system-ui, sans-serif;
   pointer-events: none;
 }
 .nr-progress-sr-only {
