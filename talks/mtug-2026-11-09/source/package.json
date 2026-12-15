@@ -11,9 +11,9 @@
   "devDependencies": {
     "@slidev/cli": "53.2.1",
     "@slidev/theme-default": "0.25.0",
-    "playwright-chromium": "1.66.0"
+    "playwright-chromium": "1.65.1"
   },
   "overrides": {
-    "dompurify": "3.5.1"
+    "dompurify": "3.5.0"
   }
 }
