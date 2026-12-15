@@ -12,7 +12,7 @@ const destinationKind = computed(() => {
   if (isScreenshot.value) return 'Bild'
   if (props.href.includes('pruefbeispiel/')) return 'Beispiel'
   const target = new URL(props.href, 'https://presentation.invalid/')
-  if (target.hostname === 'typo3-demo.netresearch.de') return 'Demo'
+  if (target.hostname === 'typo3-demo.lufox.de') return 'Demo'
   if (target.hostname === 'github.com') return 'GitHub'
   if (target.pathname.includes('/vortraege/')) return 'Vortrag'
   if (target.hostname.startsWith('docs.') || ['modelcontextprotocol.io', 'a2a-protocol.org'].includes(target.hostname) || target.hostname === 'symfony.com' && target.pathname.startsWith('/doc/')) return 'Doku'

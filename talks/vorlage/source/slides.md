@@ -106,7 +106,7 @@ title: "KI direkt beim Bearbeiten nutzen"
 
 # KI direkt beim Bearbeiten nutzen
 
-<div class="nr-editor-demos"><figure><h2>Im Editor</h2><NrImage focus="0% 0%" file="screens/cowriter-editor-light-2026-11-09.png" alt="KI-Werkzeuge in der Symbolleiste des Texteditors"/><figcaption>Die KI-Werkzeuge lassen sich direkt im Texteditor aufrufen.</figcaption><div class="nr-action-links"><NrLink href="https://typo3-demo.netresearch.de/typo3/record/edit?edit%5Btt_content%5D%5B30%5D=edit">Editor öffnen</NrLink></div></figure><figure><h2>An Seitenfeldern</h2><NrImage focus="0% 0%" file="screens/cowriter-seo-light-2026-11-09.png" alt="Drei deutsche KI-Vorschläge für den SEO-Titel der Seite KI-Cowriter"/><figcaption>Für den SEO-Titel stehen mehrere Vorschläge zur Auswahl.</figcaption><div class="nr-action-links"><NrLink href="https://typo3-demo.netresearch.de/typo3/record/edit?edit%5Bpages%5D%5B9102%5D=edit">Seitenfelder öffnen</NrLink></div></figure></div>
+<div class="nr-editor-demos"><figure><h2>Im Editor</h2><NrImage focus="0% 0%" file="screens/cowriter-editor-light-2026-11-09.png" alt="KI-Werkzeuge in der Symbolleiste des Texteditors"/><figcaption>Die KI-Werkzeuge lassen sich direkt im Texteditor aufrufen.</figcaption><div class="nr-action-links"><NrLink href="https://typo3-demo.lufox.de/typo3/record/edit?edit%5Btt_content%5D%5B30%5D=edit">Editor öffnen</NrLink></div></figure><figure><h2>An Seitenfeldern</h2><NrImage focus="0% 0%" file="screens/cowriter-seo-light-2026-11-09.png" alt="Drei deutsche KI-Vorschläge für den SEO-Titel der Seite KI-Cowriter"/><figcaption>Für den SEO-Titel stehen mehrere Vorschläge zur Auswahl.</figcaption><div class="nr-action-links"><NrLink href="https://typo3-demo.lufox.de/typo3/record/edit?edit%5Bpages%5D%5B9102%5D=edit">Seitenfelder öffnen</NrLink></div></figure></div>
 
 
 ---
@@ -124,7 +124,7 @@ title: "Antworten aus Website-Inhalten"
 
 # Antworten aus Website-Inhalten
 
-<div class="nr-demo"><figure><NrImage :zoom="2.28" focus="33% 86%" file="screens/04-ai-search-02-antwort-quellen.png" alt="Suchantwort mit einem Link zur verwendeten Website-Quelle"/><figcaption>Die Antwort verlinkt die verwendete Quelle zum Nachlesen.</figcaption></figure><div class="nr-demo-copy"><ul class="nr-points"><li><span class="nr-number">01</span><span>Antwort mit Quelle nachvollziehen</span></li><li><span class="nr-number">02</span><span>Quelltreffer öffnen</span></li><li><span class="nr-number">03</span><span>Zeigen, wenn die Quellen keine Antwort liefern</span></li></ul><div class="nr-action-links"><NrLink href="https://typo3-demo.netresearch.de/extensions/ai-search">AI Search · Vorschau</NrLink></div></div></div>
+<div class="nr-demo"><figure><NrImage :zoom="2.28" focus="33% 86%" file="screens/04-ai-search-02-antwort-quellen.png" alt="Suchantwort mit einem Link zur verwendeten Website-Quelle"/><figcaption>Die Antwort verlinkt die verwendete Quelle zum Nachlesen.</figcaption></figure><div class="nr-demo-copy"><ul class="nr-points"><li><span class="nr-number">01</span><span>Antwort mit Quelle nachvollziehen</span></li><li><span class="nr-number">02</span><span>Quelltreffer öffnen</span></li><li><span class="nr-number">03</span><span>Zeigen, wenn die Quellen keine Antwort liefern</span></li></ul><div class="nr-action-links"><NrLink href="https://typo3-demo.lufox.de/extensions/ai-search">AI Search · Vorschau</NrLink></div></div></div>
 
 
 ---
@@ -142,7 +142,7 @@ title: "Ein Inhalt, mehrere Formate"
 
 # Ein Inhalt, mehrere Formate
 
-<div class="nr-demo" style="grid-template-columns:minmax(0,700px) minmax(0,1fr)"><figure><NrImage focus="0% 0%" file="screens/repurpose-light-2026-11-09.png" alt="Repurpose-Auftrag mit Ausgangsquelle, angeforderten Formaten und Podcast-Artefakt"/><figcaption>Podcast und Schaubild nutzen dieselbe verlinkte Ausgangsquelle.</figcaption></figure><div class="nr-demo-copy"><ul class="nr-points"><li><span class="nr-number">01</span><span>Ausgangsquelle bleibt nachvollziehbar</span></li><li><span class="nr-number">02</span><span>Schaubild und Podcast als Ergebnisse</span></li><li><span class="nr-number">03</span><span>Jedes Artefakt einzeln prüfen</span></li></ul><div class="nr-action-links"><NrLink href="https://typo3-demo.netresearch.de/typo3/module/web/nr-repurpose">Repurpose öffnen</NrLink></div></div></div>
+<div class="nr-demo" style="grid-template-columns:minmax(0,700px) minmax(0,1fr)"><figure><NrImage focus="0% 0%" file="screens/repurpose-light-2026-11-09.png" alt="Repurpose-Auftrag mit Ausgangsquelle, angeforderten Formaten und Podcast-Artefakt"/><figcaption>Podcast und Schaubild nutzen dieselbe verlinkte Ausgangsquelle.</figcaption></figure><div class="nr-demo-copy"><ul class="nr-points"><li><span class="nr-number">01</span><span>Ausgangsquelle bleibt nachvollziehbar</span></li><li><span class="nr-number">02</span><span>Schaubild und Podcast als Ergebnisse</span></li><li><span class="nr-number">03</span><span>Jedes Artefakt einzeln prüfen</span></li></ul><div class="nr-action-links"><NrLink href="https://typo3-demo.lufox.de/typo3/module/web/nr-repurpose">Repurpose öffnen</NrLink></div></div></div>
 
 
 ---
@@ -160,7 +160,7 @@ title: "Mit TYPO3 sprechen und Aufgaben erledigen lassen"
 
 # Mit TYPO3 sprechen und Aufgaben erledigen lassen
 
-<div class="nr-demo"><figure><NrImage style="height:324px" focus="0% 0%" file="screens/agent-chat-light-2026-11-09.png" alt="Chatverlauf mit einem Auftrag für einen Seitenentwurf und der Rückmeldung des Agenten"/><figcaption>Der Chat zeigt Auftrag und Rückmeldung zum Seitenentwurf.</figcaption></figure><div class="nr-demo-copy"><ul class="nr-points"><li><span class="nr-number">01</span><span>Fragen zu Inhalten in TYPO3 stellen</span></li><li><span class="nr-number">02</span><span>Änderungen in natürlicher Sprache beauftragen</span></li><li><span class="nr-number">03</span><span>Zum Beispiel einen Seitenentwurf anlegen lassen</span></li></ul><div class="nr-action-links"><NrLink href="https://typo3-demo.netresearch.de/typo3/module/nr/mcp/agent/chat/conversation">KI-Chat öffnen</NrLink></div></div></div>
+<div class="nr-demo"><figure><NrImage style="height:324px" focus="0% 0%" file="screens/agent-chat-light-2026-11-09.png" alt="Chatverlauf mit einem Auftrag für einen Seitenentwurf und der Rückmeldung des Agenten"/><figcaption>Der Chat zeigt Auftrag und Rückmeldung zum Seitenentwurf.</figcaption></figure><div class="nr-demo-copy"><ul class="nr-points"><li><span class="nr-number">01</span><span>Fragen zu Inhalten in TYPO3 stellen</span></li><li><span class="nr-number">02</span><span>Änderungen in natürlicher Sprache beauftragen</span></li><li><span class="nr-number">03</span><span>Zum Beispiel einen Seitenentwurf anlegen lassen</span></li></ul><div class="nr-action-links"><NrLink href="https://typo3-demo.lufox.de/typo3/module/nr/mcp/agent/chat/conversation">KI-Chat öffnen</NrLink></div></div></div>
 
 
 ---
@@ -179,7 +179,7 @@ title: "Vom Briefing zum Seitenentwurf"
 # Vom Briefing zum Seitenentwurf
 
 <div class="nr-editor-demos" style="--nr-pair-image-height:300px"><figure><h2>Im Backend</h2><NrImage focus="0% 0%" file="screens/landingpage-backend-light-2026-11-09.png" alt="Gespeicherte SEO-Felder des generierten Seitenentwurfs mit konkretem Datum und Ort"/><figcaption>Die erzeugten Seitenfelder bleiben im Backend bearbeitbar.</figcaption></figure><figure><h2>In der Vorschau</h2><NrImage :zoom="1.6" focus="50% 0%" file="screens/landingpage-preview-detail-2026-11-07.png" alt="Vorschau des oberen Seitenbereichs eines generierten Entwurfs"/><figcaption>Die Vorschau macht den Seitenentwurf redaktionell prüfbar.</figcaption></figure></div>
-<div class="nr-controls"><div class="nr-action-links"><NrLink href="https://typo3-demo.netresearch.de/?id=10114">Entwurf in Vorschau</NrLink></div></div>
+<div class="nr-controls"><div class="nr-action-links"><NrLink href="https://typo3-demo.lufox.de/?id=10114">Entwurf in Vorschau</NrLink></div></div>
 
 
 ---
@@ -206,7 +206,7 @@ title: "Weitere Möglichkeiten in unserer Demo"
 <div><dt>Formulare bedienen</dt><dd>Eine Wetterabfrage in natürlicher Sprache formulieren – mit Browser AI.</dd></div>
 </dl>
 
-<div class="nr-detail-links" aria-label="Demo und Quellen"><NrLink screen-only class="nr-jump" href="https://typo3-demo.netresearch.de/typo3/module/nr/mcp/agent/chat/conversation">KI-Chat</NrLink><NrLink screen-only class="nr-jump" href="https://github.com/lufox-digital/typo3-demo/blob/54656cc6a107af0f801c5cc1f51df300f9fc5eb4/data/seed-extensions.sql#L7933">MCP-Beispiel</NrLink><NrLink screen-only class="nr-jump" href="https://typo3-demo.netresearch.de/extensions/browser-ai-form-assistant">Formular-Demo</NrLink></div>
+<div class="nr-detail-links" aria-label="Demo und Quellen"><NrLink screen-only class="nr-jump" href="https://typo3-demo.lufox.de/typo3/module/nr/mcp/agent/chat/conversation">KI-Chat</NrLink><NrLink screen-only class="nr-jump" href="https://github.com/lufox-digital/typo3-demo/blob/54656cc6a107af0f801c5cc1f51df300f9fc5eb4/data/seed-extensions.sql#L7933">MCP-Beispiel</NrLink><NrLink screen-only class="nr-jump" href="https://typo3-demo.lufox.de/extensions/browser-ai-form-assistant">Formular-Demo</NrLink></div>
 
 
 ---
@@ -337,7 +337,7 @@ title: "Modell wechseln, ohne die Anwendung neu zu bauen?"
 
 <p class="nr-takeaway">Die Anwendung behält ihre Schnittstelle; die Modellwahl wird zentral geändert.</p>
 <p class="nr-limit">Beim Wechsel benötigte Fähigkeiten, Datenweg und Ergebnisqualität erneut prüfen.</p>
-<div class="nr-controls"><div class="nr-action-links"><NrLink href="https://typo3-demo.netresearch.de/typo3/module/nrllm/configurations">Konfigurationen öffnen</NrLink></div></div>
+<div class="nr-controls"><div class="nr-action-links"><NrLink href="https://typo3-demo.lufox.de/typo3/module/nrllm/configurations">Konfigurationen öffnen</NrLink></div></div>
 
 
 ---
@@ -362,7 +362,7 @@ title: "Wie verwenden Aufgaben dieselben Vorgaben?"
 
 <p class="nr-takeaway">Die Aufgabe verbindet Eingabe und Konfiguration; gemeinsame Anweisungen werden wiederverwendet.</p>
 <p class="nr-limit">Eine Prompt-Anweisung ist noch kein Nachweis, dass das Ergebnis sie einhält.</p>
-<div class="nr-controls"><div class="nr-action-links"><NrLink href="https://typo3-demo.netresearch.de/typo3/module/nrllm/configurations">Konfigurationen öffnen</NrLink><NrLink href="https://github.com/lufox-digital/t3x-nr-llm/blob/5b6fca6de8d9593638486c0baca9424934bdc231/Documentation/Administration/Tasks.rst">Tasks: Eingabe und Konfiguration</NrLink></div></div>
+<div class="nr-controls"><div class="nr-action-links"><NrLink href="https://typo3-demo.lufox.de/typo3/module/nrllm/configurations">Konfigurationen öffnen</NrLink><NrLink href="https://github.com/lufox-digital/t3x-nr-llm/blob/5b6fca6de8d9593638486c0baca9424934bdc231/Documentation/Administration/Tasks.rst">Tasks: Eingabe und Konfiguration</NrLink></div></div>
 
 
 ---
@@ -507,7 +507,7 @@ title: "Wie behalten wir Verbrauch und Kosten im Blick?"
 
 # Wie behalten wir Verbrauch und Kosten im Blick?
 
-<div class="nr-demo"><figure><NrImage style="height:332px" focus="0% 0%" file="screens/analytics-light-2026-11-09.png" alt="Kostenübersicht mit Anfragen, Tokenverbrauch und geschätzten Kosten"/><figcaption>Die Übersicht zeigt Anfragen, Tokenverbrauch und geschätzte Kosten.</figcaption></figure><div class="nr-demo-copy"><ul class="nr-points"><li><span class="nr-number">01</span><span>Aufrufe und Tokens aufschlüsseln</span></li><li><span class="nr-number">02</span><span>Kosten anhand hinterlegter Preise schätzen</span></li><li><span class="nr-number">03</span><span>Konfigurierte Budgets vor weiteren Aufrufen prüfen</span></li></ul><div class="nr-action-links"><NrLink href="https://typo3-demo.netresearch.de/typo3/module/nrllm/analytics">Kostenübersicht öffnen</NrLink></div></div></div>
+<div class="nr-demo"><figure><NrImage style="height:332px" focus="0% 0%" file="screens/analytics-light-2026-11-09.png" alt="Kostenübersicht mit Anfragen, Tokenverbrauch und geschätzten Kosten"/><figcaption>Die Übersicht zeigt Anfragen, Tokenverbrauch und geschätzte Kosten.</figcaption></figure><div class="nr-demo-copy"><ul class="nr-points"><li><span class="nr-number">01</span><span>Aufrufe und Tokens aufschlüsseln</span></li><li><span class="nr-number">02</span><span>Kosten anhand hinterlegter Preise schätzen</span></li><li><span class="nr-number">03</span><span>Konfigurierte Budgets vor weiteren Aufrufen prüfen</span></li></ul><div class="nr-action-links"><NrLink href="https://typo3-demo.lufox.de/typo3/module/nrllm/analytics">Kostenübersicht öffnen</NrLink></div></div></div>
 
 <div class="nr-detail-links" aria-label="Detailfolien im Anhang"><NrJump :page="51">Budgetgrenzen</NrJump></div>
 
@@ -593,7 +593,7 @@ title: "Wer darf Änderungen ausführen?"
 
 # Wer darf Änderungen ausführen?
 
-<div class="nr-demo"><figure><NrImage focus="0% 0%" file="screens/approval-seo-light-2026-11-09.png" alt="Freigabekarte für die geplante Änderung eines SEO-Titels durch den Agenten"/><figcaption>Der Agent legt die geplante Seitenänderung zur Freigabe vor.</figcaption></figure><div class="nr-demo-copy"><ul class="nr-points"><li><span class="nr-number">01</span><span>Lesende und schreibende Werkzeuge unterscheiden</span></li><li><span class="nr-number">02</span><span>Backend-Agent: konkrete Änderung vorab freigeben</span></li><li><span class="nr-number">03</span><span>Schreibende Standardwerkzeuge prüfen TYPO3-Rechte</span></li></ul><div class="nr-action-links"><NrLink href="https://typo3-demo.netresearch.de/typo3/module/nrllm/tools">Werkzeuge öffnen</NrLink></div></div></div>
+<div class="nr-demo"><figure><NrImage focus="0% 0%" file="screens/approval-seo-light-2026-11-09.png" alt="Freigabekarte für die geplante Änderung eines SEO-Titels durch den Agenten"/><figcaption>Der Agent legt die geplante Seitenänderung zur Freigabe vor.</figcaption></figure><div class="nr-demo-copy"><ul class="nr-points"><li><span class="nr-number">01</span><span>Lesende und schreibende Werkzeuge unterscheiden</span></li><li><span class="nr-number">02</span><span>Backend-Agent: konkrete Änderung vorab freigeben</span></li><li><span class="nr-number">03</span><span>Schreibende Standardwerkzeuge prüfen TYPO3-Rechte</span></li></ul><div class="nr-action-links"><NrLink href="https://typo3-demo.lufox.de/typo3/module/nrllm/tools">Werkzeuge öffnen</NrLink></div></div></div>
 
 
 ---
@@ -611,7 +611,7 @@ title: "Was hat der Agent tatsächlich getan?"
 
 # Was hat der Agent tatsächlich getan?
 
-<div class="nr-demo"><figure><NrImage focus="0% 0%" file="screens/tool-trace-light-2026-11-09.png" alt="Aufgeklappter Verlauf der Modell- und Werkzeugaufrufe im KI-Chat"/><figcaption>Werkzeugaufrufe machen den Weg zur Antwort nachvollziehbar.</figcaption></figure><div class="nr-demo-copy"><ul class="nr-points"><li><span class="nr-number">01</span><span>Werkzeug, Argumente und Ergebnis ansehen</span></li><li><span class="nr-number">02</span><span>Freigaben und ausgeführte Schritte nachvollziehen</span></li><li><span class="nr-number">03</span><span>Aus Protokollen gezielt Fehler untersuchen</span></li></ul><div class="nr-action-links"><NrLink href="https://typo3-demo.netresearch.de/typo3/module/nr/mcp/agent/chat/conversation">KI-Chat öffnen</NrLink></div></div></div>
+<div class="nr-demo"><figure><NrImage focus="0% 0%" file="screens/tool-trace-light-2026-11-09.png" alt="Aufgeklappter Verlauf der Modell- und Werkzeugaufrufe im KI-Chat"/><figcaption>Werkzeugaufrufe machen den Weg zur Antwort nachvollziehbar.</figcaption></figure><div class="nr-demo-copy"><ul class="nr-points"><li><span class="nr-number">01</span><span>Werkzeug, Argumente und Ergebnis ansehen</span></li><li><span class="nr-number">02</span><span>Freigaben und ausgeführte Schritte nachvollziehen</span></li><li><span class="nr-number">03</span><span>Aus Protokollen gezielt Fehler untersuchen</span></li></ul><div class="nr-action-links"><NrLink href="https://typo3-demo.lufox.de/typo3/module/nr/mcp/agent/chat/conversation">KI-Chat öffnen</NrLink></div></div></div>
 
 
 ---
@@ -801,7 +801,7 @@ title: "Links zu Demos und Anwendungen"
 
 # Links zu Demos und Anwendungen
 
-<div class="nr-resources"><section><h2>Präsentation und Demo</h2><ul class="nr-resource-links"><li><NrLink href="https://lufox-digital.github.io/modularer-ki-stack-page/vortraege/vorlage/">Aktuelle neutrale Präsentation</NrLink></li><li><NrLink href="https://github.com/lufox-digital/modularer-ki-stack-page/blob/main/talks/vorlage/QUELLEN.md#bildnachweise">Bildnachweise und Aufnahmedaten</NrLink></li><li><NrLink href="https://typo3-demo.netresearch.de/">Öffentliche TYPO3-Demo</NrLink></li><li><NrLink href="https://typo3-demo.netresearch.de/typo3/main">TYPO3-Backend · Anmeldung nötig</NrLink></li><li><NrLink href="https://typo3-demo.netresearch.de/extensions/ai-search">AI Search · Backend-Vorschau</NrLink></li><li><NrLink href="https://typo3-demo.netresearch.de/?id=10114">Landingpage-Entwurf · Backend-Vorschau</NrLink></li><li><NrLink href="https://www.netresearch.de/blog/ki-kennzeichnung-auf-websites-was-jetzt-wirklich-gekennzeichnet-werden-muss/">Ausgangsartikel des Repurpose-Beispiels</NrLink></li></ul></section><section><h2>Anwendungen und Beschreibungen</h2><ul class="nr-resource-links"><li><NrLink href="https://github.com/lufox-digital/t3x-cowriter">Cowriter</NrLink></li><li><NrLink href="https://typo3-demo.netresearch.de/extensions">AI Search · Demo-Übersicht</NrLink></li><li><NrLink href="https://github.com/lufox-digital/t3x-nr-repurpose">Repurpose</NrLink></li><li><NrLink href="https://github.com/lufox-digital/t3x-nr-mcp-agent">Backend-Agent</NrLink></li><li><NrLink href="https://github.com/lufox-digital/nr-landingpage">Landingpage</NrLink></li></ul></section></div><div class="nr-controls"></div>
+<div class="nr-resources"><section><h2>Präsentation und Demo</h2><ul class="nr-resource-links"><li><NrLink href="https://lufox-digital.github.io/modularer-ki-stack-page/vortraege/vorlage/">Aktuelle neutrale Präsentation</NrLink></li><li><NrLink href="https://github.com/lufox-digital/modularer-ki-stack-page/blob/main/talks/vorlage/QUELLEN.md#bildnachweise">Bildnachweise und Aufnahmedaten</NrLink></li><li><NrLink href="https://typo3-demo.lufox.de/">Öffentliche TYPO3-Demo</NrLink></li><li><NrLink href="https://typo3-demo.lufox.de/typo3/main">TYPO3-Backend · Anmeldung nötig</NrLink></li><li><NrLink href="https://typo3-demo.lufox.de/extensions/ai-search">AI Search · Backend-Vorschau</NrLink></li><li><NrLink href="https://typo3-demo.lufox.de/?id=10114">Landingpage-Entwurf · Backend-Vorschau</NrLink></li><li><NrLink href="https://www.netresearch.de/blog/ki-kennzeichnung-auf-websites-was-jetzt-wirklich-gekennzeichnet-werden-muss/">Ausgangsartikel des Repurpose-Beispiels</NrLink></li></ul></section><section><h2>Anwendungen und Beschreibungen</h2><ul class="nr-resource-links"><li><NrLink href="https://github.com/lufox-digital/t3x-cowriter">Cowriter</NrLink></li><li><NrLink href="https://typo3-demo.lufox.de/extensions">AI Search · Demo-Übersicht</NrLink></li><li><NrLink href="https://github.com/lufox-digital/t3x-nr-repurpose">Repurpose</NrLink></li><li><NrLink href="https://github.com/lufox-digital/t3x-nr-mcp-agent">Backend-Agent</NrLink></li><li><NrLink href="https://github.com/lufox-digital/nr-landingpage">Landingpage</NrLink></li></ul></section></div><div class="nr-controls"></div>
 
 
 ---
