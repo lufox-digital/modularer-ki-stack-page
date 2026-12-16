@@ -1,15 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "ignorePaths keeps the checksum-protected talk archives out of every Renovate run; update the active template instead. A packageRules entry with enabled: false is not enough: security updates force enabled: true and changed the TUGLE archive in #47."
+  ],
   "extends": [
     "local>lufox-digital/renovate-config"
   ],
-  "packageRules": [
-    {
-      "description": "Preserve the checksum-protected TUGLE archive; update the active template instead.",
-      "matchFileNames": [
-        "talks/tugle-2026-11-03/**"
-      ],
-      "enabled": false
-    }
+  "ignorePaths": [
+    "talks/tugle-2026-11-03/**",
+    "talks/mtug-2026-11-09/**"
   ]
 }
