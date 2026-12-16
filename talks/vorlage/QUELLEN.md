@@ -302,7 +302,7 @@ frischen erfolgreichen Modellaufruf für jede Funktion. Grundlage ist der
 [Demo-Stand `54656cc`](https://github.com/lufox-digital/typo3-demo/tree/54656cc6a107af0f801c5cc1f51df300f9fc5eb4),
 dessen Update-Deployment am 7. November 2026 erfolgreich abgeschlossen wurde.
 
-- **Fehleranalyse:** Die [Agent-Demo](https://typo3-demo.netresearch.de/extensions/ai-agent)
+- **Fehleranalyse:** Die [Agent-Demo](https://typo3-demo.lufox.de/extensions/ai-agent)
   beschreibt den Zugriff auf Logs. Die Demo-Konfiguration weist den Agenten
   an, Fehlerfragen durch Logabfragen zu bearbeiten. Eine neue erfolgreiche
   Loganalyse ist für diese Folie nicht aufgezeichnet.
@@ -320,7 +320,7 @@ dessen Update-Deployment am 7. November 2026 erfolgreich abgeschlossen wurde.
   und Deutsch sowie Datensatzübersetzung mit `autotranslate` über nr-llm.
   `ai_filemetadata` nutzt seine eigene Anbindung; die Folie behauptet keine
   gemeinsame nr-llm-Anbindung für alle genannten Funktionen.
-- **Formularassistenz:** Die [öffentliche Wetter-Demo](https://typo3-demo.netresearch.de/extensions/browser-ai-form-assistant)
+- **Formularassistenz:** Die [öffentliche Wetter-Demo](https://typo3-demo.lufox.de/extensions/browser-ai-form-assistant)
   ist vorhanden. Die KI-Ausführung benötigt einen unterstützten Browser mit
   lokalem Modell. Browser AI ist ein eigener Baustein und nutzt hierfür nicht
   nr-llm; die Wetterabfrage greift auf einen externen Datendienst zu.

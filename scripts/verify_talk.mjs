@@ -35,6 +35,8 @@ assert(!frozen || Object.hasOwn(frozenTalks, slug), `Frozen talk ${slug} has no 
 assert(frozen || slug !== 'tugle-2026-11-03', 'The TUGLE archive must be frozen');
 const archive = frozen ? frozenTalks[slug] : null;
 const design = designs[archive ? archive.design : 'lufox'];
+// Frozen talks keep the links of their day, including the former demo address.
+const demoOrigin = archive ? 'https://typo3-demo.netresearch.de' : 'https://typo3-demo.lufox.de';
 const site = resolve(talk, frozen ? 'snapshot' : 'site');
 const prefix = `/modularer-ki-stack-page/vortraege/${slug}/`;
 const pdfName = decks[slug];
@@ -569,7 +571,7 @@ try {
   // Representative destinations form a small product contract; this does not
   // duplicate NrLink's classification algorithm or depend on its label wording.
   for (const [href, kind] of [
-    ['https://typo3-demo.netresearch.de/extensions/ai-search', 'Demo'],
+    [demoOrigin + '/extensions/ai-search', 'Demo'],
     ['https://github.com/lufox-digital/t3x-nr-llm', 'GitHub'],
     ['https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture', 'Doku'],
     ['https://symfony.com/doc/current/ai/components/platform.html', 'Doku'],
