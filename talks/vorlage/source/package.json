@@ -9,7 +9,7 @@
     "export": "slidev export slides.md --output public/KI-in-TYPO3.pdf"
   },
   "devDependencies": {
-    "@slidev/cli": "53.5.1",
+    "@slidev/cli": "53.5.2",
     "@slidev/theme-default": "0.25.0",
     "playwright-chromium": "1.66.1"
   },
