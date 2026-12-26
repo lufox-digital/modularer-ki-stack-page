@@ -97,7 +97,7 @@ stack:
         - {label: nr-landingpage}
       detail:
         kicker: Content tools
-        summary: 'cowriter assists writing in CKEditor. nr-repurpose turns existing sources into further formats. nr-landingpage guides the creation of a landing page.'
+        summary: 'cowriter helps write, revise and translate content and suggests titles, SEO and social media texts. nr-repurpose turns existing sources into further formats. nr-landingpage guides the creation of a landing page.'
         problem: Turn sources and drafts into content editors can use.
         audience: Editorial · Marketing · CMS teams
         result: Three individually selectable tools built on nr-llm; no backend agent required.
@@ -150,7 +150,7 @@ maturity:
     - {id: nr-llm, role: Shared model integration, boundary: 'Controls connected server-side calls; model answers can be wrong.'}
     - {id: nr-mcp-agent, role: Backend assistant, boundary: 'Alpha for controlled evaluation. Built-in writing tools require approval. Remote MCP tools follow the approval requirement configured in TYPO3 for each server.'}
     - {id: nr-browser-ai, role: Questions about the current page, boundary: 'Supported desktop Chrome and model download; no central logs.'}
-    - {id: cowriter, role: Writing in CKEditor, boundary: 'Editors review generated content before accepting and publishing it.'}
+    - {id: cowriter, role: Writing and filling text fields, boundary: 'Editors review generated content before accepting and publishing it.'}
     - {id: nr-repurpose, role: Turning content into further formats, boundary: 'Alpha; requires TYPO3 14.3/PHP 8.3 and suitable model capabilities.'}
     - {id: nr-landingpage, role: Preparing landing pages, boundary: 'Beta; editorial review and approval before publication.'}
 operating:
