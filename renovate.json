@@ -9,5 +9,13 @@
   "ignorePaths": [
     "talks/tugle-2026-11-03/**",
     "talks/mtug-2026-11-09/**"
-  ]
+  ],
+  "npm": {
+    "description": "The default window for lock file maintenance is Monday before 04:00 UTC. Renovate visits this repository at changing times and can miss that window for weeks. Three whole days give it enough visits.",
+    "lockFileMaintenance": {
+      "schedule": [
+        "* * * * 1-3"
+      ]
+    }
+  }
 }
